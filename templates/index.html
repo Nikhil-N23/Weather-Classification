@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Weather Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">AI Weather Detection</h1>
+        <p class="subtitle">Upload a sky or landscape image to identify the weather pattern using an advanced Transfer Learning Neural Network.</p>
+        
+        <div class="layout">
+            <div class="upload-section">
+                <h2>Image Upload</h2>
+                <div class="upload-box" id="drop-zone">
+                    <p>Drag & drop an image here, or click to select</p>
+                    <input type="file" id="file-input" accept="image/jpeg, image/png, image/jpg" hidden>
+                </div>
+                <div class="preview-container" id="preview-container" style="display: none;">
+                    <img id="image-preview" src="" alt="Preview">
+                    <button id="analyze-btn" class="btn">Analyze Weather</button>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <h2>Neural Network Analysis</h2>
+                
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Running deep learning inferences...</p>
+                </div>
+                
+                <div id="results-container" class="results-container" style="display: none;">
+                    <div class="prediction-box">
+                        <div class="pred-title">Detected Weather</div>
+                        <div class="pred-result" id="pred-label">-</div>
+                        <div class="pred-confidence" id="pred-confidence">-</div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Probability Distribution</h3>
+                        <div id="bars-container" class="bars"></div>
+                    </div>
+                </div>
+                
+                <div id="awaiting" class="awaiting">
+                    <p>👈 Awaiting image upload to begin analysis...</p>
+                </div>
+                
+                <div id="error-msg" class="error" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

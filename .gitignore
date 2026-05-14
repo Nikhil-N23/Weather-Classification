@@ -1,0 +1,22 @@
+# Virtual environments
+.venv/
+venv/
+venv310/
+myenv/
+
+# Datasets
+dataset/
+Multi-class Weather Dataset/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large model files
+weather_model.h5
+
+# Temporary/Test images
+test*.jpg
+temp_upload*.jpg
+result.png
+temp_uploads/
